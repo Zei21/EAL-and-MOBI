@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Male Reproductive System</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .info-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            padding: 2rem 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .info-card {
+            opacity: 0.8;
+            transform: translateY(20px) scale(0.98);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            padding: 2rem;
+            border-radius: 20px;
+            scroll-snap-align: start;
+        }
+        .info-card.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        
+        .info-container {
+            overflow-y: auto;
+            scroll-snap-type: y mandatory;
+            height: 70vh;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .info-container::-webkit-scrollbar { display: none; }
+        
+        @media (max-width: 768px) {
+            .info-card { padding: 1.5rem; }
+            .info-container { height: 65vh; }
+        }
+        
+        /* SINGLE IMAGE POPUP */
+        .image-popup {
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(0,255,136,0.5);
+            border-radius: 25px;
+            padding: 3rem 2rem;
+            max-width: 700px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+        
+        .image-popup img {
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 20px 40px rgba(0,255,136,0.3);
+        }
+        
+        /* ZOOM FOR MAIN IMAGE */
+        .zoom-image {
+            position: fixed !important;
+            width: 90vw !important;
+            height: 90vh !important;
+            top: 5vh !important;
+            left: 5vw !important;
+            object-fit: contain !important;
+            z-index: 10000 !important;
+            cursor: zoom-out;
+        }
+        .zoom-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            display: none;
+        }
+        
+        .content-container {
+            background: rgba(0, 0, 0, 0.4) !important;
+            backdrop-filter: blur(15px) !important;
+            border: 1px solid rgba(0, 255, 136, 0.3) !important;
+        }
+        .image-container {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    max-width: 80%;
+}
+
+.image-container img {
+    max-width: 80%;
+    height: auto;
+    transition: transform 0.3s ease;
+    border-radius: 8px;
+}
+
+.image-container.zoomed img {
+    transform: scale(2);
+    z-index: 10;
+}
+
+.zoom-overlay {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+.image-container {
+    position: relative;
+    display: inline-block;
+}
+
+.zoom-overlay {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(0,0,0,0.8);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    pointer-events: none;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+#overviewImage:hover {
+    box-shadow: 0 0 20px rgba(0,255,255,0.5);
+}
+
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo neon-glow">🔬 ICT 201 Group 11</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="animals-plants.html">Animals & Plants</a></li>
+                <li><a href="female.html">Female</a></li>
+                <li><a href="male.html">Male</a></li>
+                <li><a href="reference.html">References</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="bg-container" style="
+        min-height: 100vh; 
+        padding: 120px 0 80px 0;
+        background-image: url('images/male-bg.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    ">
+        <div class="bg-overlay"></div>
+
+        <main style="position: relative; z-index: 3; max-width: 1000px; margin: 0 auto; padding: 0 2rem;">
+            
+<!-- 1. OVERVIEW POPUP (CLEAN + CENTERED + ZOOMABLE) -->
+<div id="overviewPopup" class="content-container" style="text-align: center; max-width: 700px; margin: 3rem auto;">
+    <h1 class="neon-glow" style="font-size: 2.5rem;">♂️ Male Reproductive System</h1>
+    
+    <!-- SINGLE CLEAN BACKGROUND CONTAINER -->
+    <div style="margin: 2rem 0; padding: 1.5rem; background: rgba(255,255,255,0.1); border-radius: 15px; border: 1px solid rgba(255,255,255,0.2);">
+        
+        <!-- DEAD CENTER IMAGE -->
+        <div onclick="toggleOverviewZoom()" style="cursor: pointer; display: block; margin: 0 auto; width: 80%; max-width: 450px;">
+            <img id="overviewImage" src="images/process-human.JPG" alt="Human Reproduction" style="width: 100%; height: auto; border-radius: 12px; display: block; transition: transform 0.3s ease;">
+        </div>
+        
+        <!-- SINGLE TEXT LINE -->
+        <p style="font-size: 1rem; color: #e0e0e0; margin: 1rem 0 0 0; text-align: center;"><strong>Male + Female = New Life</strong></p>
+        
+    </div>
+
+    <button class="btn-neon" onclick="showImagePopup()" style="margin-top: 2rem; font-size: 1.3rem;">🖼️ View Anatomy Overview</button>
+</div>
+            <!-- 2. SINGLE IMAGE POPUP -->
+<div id="imagePopup" class="image-popup" style="display: none;">
+    <h2 class="neon-glow" style="margin-bottom: 1rem;">Male Reproductive Anatomy</h2>
+    <div class="image-container" onclick="toggleZoom()">
+        <img id="mainAnatomyImage" src="images/male-reproductive-system.jpg" alt="Male Reproductive System Overview">
+        <div class="zoom-overlay" id="zoomOverlay" style="display: none;">Click to zoom out</div>
+    </div>
+    <p style="color: #e0e0e0; font-size: 1.1rem;">Click image to zoom | Scroll down for detailed breakdown 👇</p>
+    <button class="btn-neon" onclick="showInfoCards()" style="margin-top: 1.5rem; font-size: 1.2rem;">📋 Complete Guide</button>
+</div>
+
+            <!-- 3. INFO CARDS (YOUR ORIGINAL CONTENT - NO IMAGES) -->
+            <div id="infoSection" style="display: none;">
+                <h2 class="neon-glow" style="text-align: center; margin: 2rem 0 1rem 0; font-size: 2.5rem;">📖 Complete Male Guide</h2>
+                <p style="text-align: center; color: #ccc; margin-bottom: 2rem;">👆 Scroll up/down through 5 key sections</p>
+                
+                <div class="info-container" id="infoContainer">
+                    <!-- YOUR ORIGINAL COMPLETE GUIDE -->
+                    <div class="info-card">
+                        <div class="text-content">
+                            <h2>🎯 Complete Guide</h2>
+                            <p><strong>The male reproductive system</strong> produces sperm cells, male hormones (testosterone), transports sperm, and delivers it for reproduction.</p>
+                            <p><strong>Main Functions:</strong> Sperm production, semen creation, hormone secretion, sperm delivery.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 1. EXTERNAL ORGANS -->
+                    <div class="info-card">
+                        <div class="text-content">
+                            <h3>🔹 External Organs</h3>
+                            <p><strong>Penis:</strong> Organ for intercourse, contains urethra for semen, becomes erect during arousal.</p>
+                            <p><strong>Scrotum:</strong> Sac holding testes, regulates temperature for optimal sperm production.</p>
+                            <p><strong>Testes:</strong> Produce sperm and testosterone in seminiferous tubules.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2. EPIDIDYMIS & VAS DEFERENS -->
+                    <div class="info-card">
+                        <div class="text-content">
+                            <h3>🧩 Epididymis & Vas Deferens</h3>
+                            <p><strong>Epididymis:</strong> Coiled tube storing/maturing sperm behind each testis.</p>
+                            <p><strong>Vas Deferens:</strong> Muscular tube transporting mature sperm to urethra.</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. SEMEN GLANDS -->
+                    <div class="info-card">
+                        <div class="text-content">
+                            <h3>🔬 Semen-Producing Glands</h3>
+                            <p><strong>Seminal Vesicles:</strong> Produce fructose-rich fluid (semen energy), most semen volume.</p>
+                            <p><strong>Prostate Gland:</strong> Alkaline fluid helps sperm survive acidic environment.</p>
+                            <p><strong>Bulbourethral Glands:</strong> Lubricating fluid neutralizes urethra before ejaculation.</p>
+                        </div>
+                    </div>
+
+                    <!-- 4. SPERM PRODUCTION -->
+                    <div class="info-card">
+                        <div class="text-content">
+                            <h3>🔬 Spermatogenesis</h3>
+                            <p>Sperm production in testes: <strong>Spermatogonia → Primary spermatocytes → Secondary spermatocytes → Spermatids → Spermatozoa</strong>.</p>
+                            <p>Starts at puberty, occurs in seminiferous tubules.</p>
+                        </div>
+                    </div>
+
+                    <!-- 5. HORMONES & EJACULATION -->
+                    <div class="info-card">
+                        <div class="text-content">
+                            <h3>⚡ Hormonal Control & Ejaculation</h3>
+                            <p><strong>Hormones:</strong> FSH (sperm production), LH (testosterone), Testosterone (male traits).</p>
+                            <p><strong>Ejaculation:</strong> Emission (sperm mixes with fluids) → Muscle contraction releases semen.</p>
+                        </div>
+                    </div>
+                </div>
+                 <div style="text-align: center; margin: 4rem 0;">
+                    <a href="reference.html">
+                        <button class="btn-neon" style="font-size: 1.4rem;">📚 Next: References</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- FULLSCREEN ZOOM BACKDROP -->
+    <div class="zoom-backdrop" id="zoomBackdrop" onclick="closeZoom()"></div>
+
+    <script>
+        let isZoomed = false;
+
+function toggleZoom() {
+    const container = event.currentTarget;
+    const overlay = document.getElementById('zoomOverlay');
+    
+    if (isZoomed) {
+        // Zoom out
+        container.classList.remove('zoomed');
+        overlay.style.display = 'none';
+        isZoomed = false;
+    } else {
+        // Zoom in
+        container.classList.add('zoomed');
+        overlay.style.display = 'block';
+        isZoomed = true;
+    }
+}
+
+function showInfoCards() {
+    // Your existing showInfoCards function
+    document.getElementById('imagePopup').style.display = 'none';
+    document.getElementById('infoCards').style.display = 'block';
+    // ... rest of your function
+}
+        let currentInfoCard = 0;
+        const infoCards = document.querySelectorAll('.info-card');
+
+        // 1. OVERVIEW → IMAGE POPUP
+        function showImagePopup() {
+            document.getElementById('overviewPopup').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('overviewPopup').style.display = 'none';
+                document.getElementById('imagePopup').style.display = 'block';
+                document.getElementById('imagePopup').style.animation = 'fadeInUp 0.8s ease-out';
+            }, 400);
+        }
+
+        // 2. IMAGE → INFO CARDS
+        function showInfoCards() {
+            document.getElementById('imagePopup').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('imagePopup').style.display = 'none';
+                document.getElementById('infoSection').style.display = 'block';
+                document.getElementById('infoSection').style.animation = 'fadeIn 1s ease-in';
+            }, 400);
+            
+            setTimeout(() => activateInfoCard(0), 800);
+        }
+
+        // INFO CARD ACTIVATION
+        function activateInfoCard(index) {
+            infoCards.forEach((card, i) => {
+                card.classList.toggle('active', i === index);
+            });
+            currentInfoCard = index;
+        }
+
+        // VERTICAL AUTO-SCROLL FOR INFO CARDS
+        let autoScroll = setInterval(() => {
+            currentInfoCard = (currentInfoCard + 1) % infoCards.length;
+            document.getElementById('infoContainer').scrollTo({
+                top: currentInfoCard * 500, // Vertical scroll
+                behavior: 'smooth'
+            });
+            activateInfoCard(currentInfoCard);
+        }, 5000);
+
+        // MANUAL SCROLL DETECTION
+        document.getElementById('infoContainer').addEventListener('scroll', function() {
+            clearInterval(autoScroll);
+            const scrollTop = this.scrollTop;
+            const cardHeight = 500;
+            const newIndex = Math.round(scrollTop / cardHeight);
+            activateInfoCard(newIndex);
+        });
+
+        // IMAGE ZOOM
+        function zoomImage(img) {
+            const fullImg = document.createElement('img');
+            fullImg.src = img.src;
+            fullImg.alt = img.alt;
+            fullImg.className = 'zoom-image';
+            
+            const backdrop = document.getElementById('zoomBackdrop');
+            backdrop.innerHTML = '';
+            backdrop.appendChild(fullImg);
+            backdrop.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        window.closeZoom = function() {
+            document.getElementById('zoomBackdrop').style.display = 'none';
+            document.getElementById('zoomBackdrop').innerHTML = '';
+            document.body.style.overflow = 'auto';
+        };
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeZoom();
+        });
+let overviewImageZoomed = false;
+
+function toggleOverviewZoom() {
+    const overviewImage = document.getElementById('overviewImage');
+    
+    if (!overviewImageZoomed) {
+        // ZOOM SIZE ← CHANGE THIS NUMBER
+        overviewImage.style.transform = 'scale(1.5)';  // 1.5x = smaller zoom
+        overviewImage.style.transformOrigin = 'center center';
+        overviewImageZoomed = true;
+    } else {
+        // Zoom out
+        overviewImage.style.transform = 'scale(1)';
+        overviewImageZoomed = false;
+    }
+}
+    </script>
+
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</body>
+</html>
+

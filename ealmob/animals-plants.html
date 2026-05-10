@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animals & Plants - Reproductive System</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* FIXED ZOOM - CRISP QUALITY */
+        img {
+            transition: transform 0.3s ease;
+            cursor: zoom-in;
+        }
+
+        .zoom-image {
+            position: fixed !important;
+            width: 80vw !important;
+            height: 80vh !important;
+            top: 10vh !important;
+            left: 10vw !important;
+            object-fit: contain !important;
+            z-index: 10000 !important;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        /* FULL SCREEN BACKDROP */
+        .zoom-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            display: none;
+        }
+
+        /* MAKE EVERYTHING SEE-THROUGH */
+        .content-container {
+            background: rgba(0, 0, 0, 0.4) !important;
+            backdrop-filter: blur(15px) !important;
+            border: 1px solid rgba(0, 255, 136, 0.3) !important;
+            border-radius: 15px !important;
+            padding: 2rem !important;
+        }
+    </style>
+</head>
+
+<body>
+   
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo neon-glow">🔬 ICT 201 Group 11</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="animals-plants.html">Animals & Plants</a></li>
+                <li><a href="female.html">Female</a></li>
+                <li><a href="male.html">Male</a></li>
+                <li><a href="reference.html">References</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- SMALL HEADER -->
+    <header class="header">
+        <h1 class="neon-glow">Animals & Plants Reproduction</h1>
+    </header>
+
+    <div class="bg-container" style="min-height: 100vh; padding: 120px 0 80px 0; background-image: url('images/life-cycle.jpg');">
+        
+        <div class="bg-overlay"></div>
+
+        <!-- ZOOM BACKDROP -->
+        <div class="zoom-backdrop" id="zoomBackdrop" onclick="closeZoom()"></div>
+
+        <!-- 8 ALTERNATING SECTIONS (L/R + 1 TOP CENTER) -->
+        <main style="position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            
+             <div style="text-align: center; padding: 2rem;">
+                <h1 class="neon-glow" style="font-size: 3rem; margin-bottom: 1rem;">Reproduction</h1>
+            
+            <div class="content-container" style="max-width: 700px; margin: 2rem auto;">
+                    <p style="font-size: 1.2rem; line-height: 1.7;">
+                        <p><strong>Reproduction</strong> is the biological process by which living organisms produce new individuals. It ensures species survival and supports evolution through genetic variation.</p>
+                <p><strong>Two Main Types:</strong> Asexual (1 parent, clones) vs Sexual (2 parents, genetic mixing).</p>
+                    </p>
+                </div>
+
+
+            <!-- LEFT IMAGE SECTIONS (2,4,6,8) -->
+            <div class="content-container" style="display: flex; align-items: center; margin-bottom: 3rem;">
+                <div style="flex: 1; padding-right: 2rem;">
+                    <img src="images/asexual.JPG" alt="Asexual Reproduction" style="width: 100%; border-radius: 15px;">
+                </div>
+                <div style="flex: 1;">
+                    <h2 class="neon-glow">Asexual Reproduction</h2>
+                    <p>●Asexual reproduction is a type of reproduction that involves only one parent and does not require the fusion of reproductive cells. The offspring produced are genetically identical to the parent, meaning they are clones.</p>
+                    <p>●It happens through processes such as binary fission, where a single cell divides into two, budding, where a new organism grows from a part of the parent, and fragmentation, where parts of an organism break off and grow into new individuals. This method is common in bacteria, some plants, and simple animals.</p>
+                    <p>●Asexual reproduction allows organisms to reproduce quickly and efficiently, especially in stable environments, but it produces little genetic variation, which can make populations more vulnerable to changes or diseases.</p>
+                </div>
+            </div>
+
+            <div class="content-container" style="display: flex; align-items: center; flex-direction: row-reverse; margin-bottom: 3rem;">
+                <div style="flex: 1; padding-left: 2rem;">
+                    <img src="images/sexual.JPG" alt="Birds Reproduction" style="width: 100%; border-radius: 15px;">
+                </div>
+                <div style="flex: 1;">
+                    <h2 class="neon-glow">SEXUAL REPRODUCTION</h2>
+                    <p>●Sexual reproduction is a type of reproduction that involves two parents and the fusion of specialized reproductive cells called gametes, such as sperm and egg cells. When these cells combine in a process called fertilization, they form a new organism with genetic material from both parents.</p>
+                    <p>●This results in offspring that are not identical but share traits from each parent. The mixing of genes creates variation within a species, which is important for adaptation and survival in changing environments.</p>
+                    <p>●Although sexual reproduction is slower and requires more energy compared to asexual reproduction, it plays a key role in increasing genetic diversity and supporting long term evolution.</p>
+                </div>
+            </div>
+
+            <!-- TOP CENTER IMAGE (1/8) -->
+            <div class="content-container" style="text-align: center; margin: 2rem auto;">
+                <img src="images/reproduction-in-plants.JPG" alt="Plant Reproduction" style="width: 100%; max-width: 400px; border-radius: 15px; margin-bottom: 1rem;">
+                <h2 class="neon-glow">Plant Reproduction</h2>
+                <p>Plants reproduce through sexual and asexual methods, ensuring species survival and genetic diversity.</p>
+                
+            </div>
+
+
+            <div class="content-container" style="display: flex; align-items: center; margin-bottom: 3rem;">
+                <div style="flex: 1; padding-right: 2rem;">
+                    <img src="images/parts-flower.JPG" alt="Reptiles Reproduction" style="width: 100%; border-radius: 15px;">
+                </div>
+                <div style="flex: 1;">
+                    <h2 class="neon-glow">PARTS OF A FLOWER</h2>
+                    <p>Petals – Colorful parts that attract insects and other pollinators.</p>
+                    <p>Sepals – Green leaf-like parts that protect the flower bud before it opens.</p>
+                    <p>Stamen – Male reproductive part of the flower.</p>
+                    <p>Anther – Part of the stamen that produces pollen.</p>
+                    <p>Filament – Thin stalk that holds the anther up.</p>
+                    <p>Pistil (Carpel) – Female reproductive part of the flower.</p>
+                    <p>Stigma – Sticky top part of the pistil that catches pollen.</p>
+                    <p>Style – Tube that connects the stigma to the ovary.</p>
+                    <p>Ovary – Contains ovules and develops into fruit after fertilization.</p>
+                    <p>Ovules – Cells inside the ovary that become seeds after fertilization.</p>
+                </div>
+            </div>
+
+            <div class="content-container" style="display: flex; align-items: center; flex-direction: row-reverse; margin-bottom: 3rem;">
+                <div style="flex: 1; padding-left: 2rem;">
+                    <img src="images/pollenation.JPG" alt="Fish Reproduction" style="width: 100%; border-radius: 15px;">
+                </div>
+                <div style="flex: 1;">
+                    <h2 class="neon-glow">Pollenation</h2>
+                   <p>Pollination is the process of transferring pollen from the male part of a flower (anther) to the female part (stigma).</p>
+                    <p>This can happen in different ways: Wind pollination where wind carries pollen from one flower to another. Animal pollination where insects, birds, or other animals carry pollen while moving between flowers. Water pollination in some plants where water helps move pollen.</p>
+                    <p>Pollination is important because it is the first step in sexual reproduction in flowering plants. Once pollen reaches the stigma, it can lead to fertilization and eventually the formation of seeds and fruit.</p>
+                </div>
+            </div>
+
+            <div class="content-container" style="display: flex; align-items: center; margin-bottom: 3rem;">
+                <div style="flex: 1; padding-right: 2rem;">
+                    <img src="images/process-pollenation.JPG" alt="Asexual Reproduction Process" style="width: 100%; border-radius: 15px;">
+                </div>
+                <div style="flex: 1;">
+                    <h2 class="neon-glow">PROCESS OF POLLINATION</h2>
+                    <p>1. Pollen formation – The anther in the flower produces pollen grains, which contain the male genetic material.</p>
+                    <p>2. Pollen transfer – Pollen is moved from the anther to the stigma. This can be done by wind, insects like bees, birds, or other animals.</p>
+                    <p>3. Pollen landing – The pollen grain sticks to the sticky surface of the stigma.</p>
+                    <p>4. Pollen tube growth – A tube grows from the pollen grain down through the style toward the ovary.</p>
+                    <p>5. Fertilization – The male cell travels through the pollen tube and joins with the ovule in the ovary.</p>
+                    <p>6. Seed and fruit formation – After fertilization, the ovule becomes a seed, and the ovary develops into a fruit that protects the seeds.</p>
+                </div>
+            </div>
+
+            <div class="content-container" style="display: flex; align-items: center; flex-direction: row-reverse; margin-bottom: 3rem;">
+                <div style="flex: 1; padding-left: 2rem;">
+                    <img src="images/moss.JPG" alt="Fish Reproduction" style="width: 100%; border-radius: 15px;">
+                </div>
+                <div style="flex: 1;">
+                    <h2 class="neon-glow">Moss</h2>
+                    <p>Mosses are small, simple plants that reproduce sexually but depend on water to make it possible. They work by producing male sperm cells and female egg cells in different parts of the plant. Because mosses do not have pollen or seeds like flowering plants, the sperm need water to swim to the egg.</p>
+                </div>
+            </div>
+
+            <div class="content-container" style="display: flex; align-items: center; margin-bottom: 3rem;">
+                <div style="flex: 1; padding-right: 2rem;">
+                    <img src="images/process-moss.JPG" alt="Reptiles Reproduction" style="width: 100%; border-radius: 15px;">
+                </div>
+                <div style="flex: 1;">
+                    <h2 class="neon-glow">PROCESS OF SEXUAL REPRODUCTION IN MOSS PLANTS</h2>
+                    <p>1. Gamete formation – Moss produces male sperm and female egg cells in separate structures.</p>
+                    <p>2. Water requirement – A thin layer of water (rain or dew) is needed for reproduction to happen.</p>
+                    <p>3. Fertilization – The sperm swims through water to reach the egg and fuses with it.</p>
+                    <p>4. Growth of new plant – The fertilized egg develops into a new moss plant attached to the parent.</p>
+                    <p>5. Spore production – The mature moss produces spores that spread and grow into new moss plants in other places.</p>
+                </div>
+            </div>
+
+            <!-- NEXT BUTTON -->
+            <div style="text-align: center; margin: 4rem 0;">
+                <a href="female.html">
+                    <button class="btn-neon" style="font-size: 1.4rem;">♀️ Next: Female System</button>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <!-- SMALL FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 Reproductive System ICT 201 - Earth & Life Science - Mobile App</p>
+    </footer>
+
+    <script>
+        // FIXED ZOOM - FULL CRISP IMAGE
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('img');
+            const backdrop = document.getElementById('zoomBackdrop');
+            
+            images.forEach((img, index) => {
+                img.onclick = function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    showFullImage(img.src, img.alt);
+                };
+            });
+            
+            window.closeZoom = function() {
+                backdrop.style.display = 'none';
+                backdrop.innerHTML = '';
+                document.body.style.overflow = 'auto';
+            }
+            
+            function showFullImage(src, alt) {
+                // Create full-size image clone
+                const fullImg = document.createElement('img');
+                fullImg.src = src;
+                fullImg.alt = alt;
+                fullImg.className = 'zoom-image';
+                
+                backdrop.innerHTML = '';  // Clear previous
+                backdrop.appendChild(fullImg);
+                backdrop.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+            
+            backdrop.onclick = closeZoom;
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeZoom();
+            });
+        });
+    </script>
+
+</body>
+</html>

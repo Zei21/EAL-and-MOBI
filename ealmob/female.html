@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Female Reproductive System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo neon-glow">🔬 ICT 201 Group 11</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="animals-plants.html">Animals & Plants</a></li>
+                <li><a href="female.html">Female</a></li>
+                <li><a href="male.html">Male</a></li>
+                <li><a href="reference.html">References</a></li>
+            </ul>
+        </div>
+    </nav>
+
+      <div class="bg-container" style="
+    min-height: 100vh; 
+    padding: 120px 0 80px 0;
+    background-image: url('images/female-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+">
+    <div class="bg-overlay"></div>
+
+    <!-- MAIN CONTENT OVER BACKGROUND -->
+    <main style="position: relative; z-index: 3; max-width: 1000px; margin: 0 auto; padding: 0 2rem;">
+        
+            <!-- OVERVIEW POPUP -->
+            <div id="overviewPopup" class="content-container" style="text-align: center; max-width: 700px; margin: 3rem auto;">
+                <h1 class="neon-glow" style="font-size: 2.5rem;">♀️ Female Reproductive System</h1>
+                <p style="font-size: 1.2rem; line-height: 1.6; margin: 2rem 0;">
+                    The female reproductive system is responsible for producing ova (egg cells), receiving sperm, 
+                    supporting fetal development, and facilitating childbirth. Key organs work together in a complex harmony...
+                </p>
+                <button class="btn-neon" onclick="showCarousel()" style="margin-top: 2rem;">✨ Explore Organs</button>
+            </div>
+
+            <!-- CAROUSEL WHEEL (HIDDEN INITIALLY) -->
+            <div id="carouselSection" style="display: none;">
+                <h2 class="neon-glow" style="text-align: center; margin: 2rem 0; font-size: 2.5rem;">Organ Systems</h2>
+                
+                <div class="carousel-container" id="femaleCarousel">
+                    <!-- 1. OVARIES -->
+                    <div class="content-container carousel-item">
+                        <img src="images/ovaries.jpg" alt="Ovaries" style="width: 50%; border-radius: 15px; display: block; margin: 0 auto;">
+
+                        <h3 class="neon-glow">Ovaries</h3>
+                         <p><strong>Two small, oval-shaped glands</strong> that store and release eggs (ovulation) and produce female sex hormones like estrogen and progesterone. Essential for reproduction and menstrual cycle regulation.</p>
+              
+                    </div>
+
+                    <!-- 2. FALLOPIAN TUBES -->
+                    <div class="content-container carousel-item">
+                        <img src="images/fallopian-tubes.jpg" alt="Fallopian Tubes" style="width: 50%; border-radius: 15px; display: block; margin: 0 auto;">
+
+                        <h3 class="neon-glow">Fallopian Tubes</h3>
+                        <p><strong>A pair of 10–14 cm long, hollow muscular ducts</strong> in the female reproductive system located between the ovaries and the uterus. They transport eggs from ovaries to uterus and are the site of fertilization.</p>
+                    </div>
+
+                    <!-- 3. UTERUS -->
+                    <div class="content-container carousel-item">
+                        <img src="images/uterus.jpg" alt="Uterus" style="width: 50%; border-radius: 15px; display: block; margin: 0 auto;">
+
+                        <h3 class="neon-glow">Uterus</h3>
+                        <p><strong>The uterus, or womb</strong>, is a hollow, pear-shaped muscular organ in the female pelvis. Located between the bladder and rectum, it is essential for reproduction, serving as the site where a fetus implants and develops during pregnancy. It facilitates menstruation, supports pregnancy, and contracts during labor.</p>
+                    </div>
+
+                    <!-- 4. CERVIX -->
+                    <div class="content-container carousel-item">
+                        <img src="images/cervix.jpg" alt="Cervix" style="width: 50%; border-radius: 15px; display: block; margin: 0 auto;">
+
+                        <h3 class="neon-glow">Cervix</h3>
+                         <p><strong>The cervix</strong> is the lower, narrow, cylinder-shaped part of the uterus (womb) that connects to the top of the vagina, functioning as a gatekeeper for the uterus. It produces mucus and dilates during childbirth.</p>
+                    </div>
+
+                    <!-- 5. VAGINA -->
+                    <div class="content-container carousel-item">
+                        <img src="images/vagina.jpg" alt="Vagina" style="width: 50%; border-radius: 15px; display: block; margin: 0 auto;">
+
+                        <h3 class="neon-glow">Vagina</h3>
+                         <p>The <strong>vagina</strong> is an elastic, muscular canal that connects the uterus to the external genitals. It serves as the birth canal, passage for menstrual flow, and receives sperm during sexual intercourse. Also called the birth canal.</p>
+                    </div>
+                </div>
+                    <div class="zoom-backdrop" id="zoomBackdrop" onclick="closeZoom()"></div>
+                <!-- NEXT BUTTON -->
+                <div style="text-align: center; margin: 4rem 0;">
+                    <a href="male.html">
+                        <button class="btn-neon" style="font-size: 1.4rem;">♂️ Next: Male System</button>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-item');
+
+        function showCarousel() {
+            document.getElementById('overviewPopup').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('overviewPopup').style.display = 'none';
+                document.getElementById('carouselSection').style.display = 'block';
+                document.getElementById('carouselSection').style.animation = 'fadeIn 1s ease-in';
+            }, 500);
+            
+            // Activate first slide
+            setTimeout(() => activateSlide(0), 1000);
+        }
+
+        function activateSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            currentSlide = index;
+        }
+
+        // AUTO SCROLL CAROUSEL
+        let autoScroll = setInterval(() => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            document.getElementById('femaleCarousel').scrollTo({
+                left: currentSlide * (window.innerWidth * 0.85),
+                behavior: 'smooth'
+            });
+            activateSlide(currentSlide);
+        }, 4000);
+
+        // MANUAL SCROLL DETECTION
+        document.getElementById('femaleCarousel').addEventListener('scroll', function() {
+            clearInterval(autoScroll);
+            const scrollLeft = this.scrollLeft;
+            const slideWidth = this.clientWidth * 0.85;
+            const newIndex = Math.round(scrollLeft / slideWidth);
+            activateSlide(newIndex);
+        });
+      // FIXED ZOOM - FULL CRISP IMAGE
+document.addEventListener('DOMContentLoaded', function() {
+    const images = document.querySelectorAll('.carousel-item img');
+    const backdrop = document.getElementById('zoomBackdrop');
+    
+    images.forEach((img, index) => {
+        img.onclick = function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            showFullImage(img.src, img.alt);
+        };
+    });
+    
+    function showFullImage(src, alt) {
+        // Create full-size image clone
+        const fullImg = document.createElement('img');
+        fullImg.src = src;
+        fullImg.alt = alt;
+        fullImg.className = 'zoom-image';
+        
+        backdrop.innerHTML = '';  // Clear previous
+        backdrop.appendChild(fullImg);
+        backdrop.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeZoom() {
+        backdrop.style.display = 'none';
+        backdrop.innerHTML = '';
+        document.body.style.overflow = 'auto';
+    }
+    
+    backdrop.onclick = closeZoom;
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeZoom();
+    });
+});
+    </script>
+
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</body>
+</html>
